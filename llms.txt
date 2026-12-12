@@ -36,6 +36,10 @@ Canonical profile: https://agampandey.com/
 - X: https://x.com/AgamPandeyy
 - Hugging Face: https://huggingface.co/AgamP
 
+## In the press
+
+- Dainik Jagran (Hindi), December 11, 2026: profile of Agam's path from Sultanpur and IIT Roorkee to AI memory research at Mem0 in San Francisco: https://www.jagran.com/uttar-pradesh/sultanpur-agam-pandey-kadipurs-ai-prodigy-at-san-francisco-startup-40465078.html
+
 ## Contact and CV
 
 - Email: agam.pandeyy@gmail.com
