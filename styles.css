@@ -923,7 +923,7 @@ h3{font-size:1.1rem;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
 }
 
 /* Fieldset-style bordered panels */
-#service, #projects, #publications, #experience, #news, #athletics{
+#service, #projects, #publications, #experience, #news, #press, #athletics{
   border:1.5px solid var(--rule);
   border-radius:4px;
   background:transparent;
@@ -935,6 +935,7 @@ h3{font-size:1.1rem;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
 #publications > .container,
 #experience > .container,
 #news > .container,
+#press > .container,
 #athletics > .container{
   padding:0 18px 18px;
 }
@@ -944,6 +945,7 @@ h3{font-size:1.1rem;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
 #publications > .container > h2,
 #experience > .container > h2,
 #news > .container > h2,
+#press > .container > h2,
 #athletics > .container > h2{
   display:inline-block;
   align-self:flex-start;          /* stay text-width when the panel is a flex column (Athletics height sync) */
@@ -961,6 +963,7 @@ h3{font-size:1.1rem;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
 #publications .section-divider,
 #experience .section-divider,
 #news .section-divider,
+#press .section-divider,
 #athletics .section-divider{ display:none; }
 
 /* News scroll-card: drop its own frame; the panel provides it */
@@ -1121,4 +1124,39 @@ h3{font-size:1.1rem;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
   height:2px;
   background:linear-gradient(90deg, var(--accent), var(--divider-start));
   opacity:.85;
+}
+
+/* In the Press — one card per feature: photo, outlet, headline, link */
+.press-card{
+  display:grid;
+  grid-template-columns:168px 1fr;
+  gap:14px;
+  align-items:start;
+  color:inherit;
+  text-decoration:none;
+  border-bottom:0;
+}
+.press-thumb{
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:4px;
+  border:1px solid var(--rule);
+  display:block;
+}
+.press-meta{
+  display:flex; gap:10px; flex-wrap:wrap;
+  font-family:var(--mono); font-size:.75rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted);
+}
+.press-meta span{ color:var(--text); font-weight:700; }
+.press-title{ margin-top:4px; font-weight:600; line-height:1.35; color:var(--text); }
+.press-desc{ margin:4px 0 6px; font-size:.9rem; color:var(--muted); line-height:1.45; }
+.press-link{ font-family:var(--mono); font-size:.78rem; color:var(--accent); }
+.press-card:hover .press-title,
+.press-card:focus-visible .press-title{ color:var(--accent); }
+.press-card:hover .press-link{ text-decoration:underline; }
+@media (max-width: 480px){
+  .press-card{ grid-template-columns:1fr; }
 }
