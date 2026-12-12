@@ -4,6 +4,15 @@
 
 Canonical profile: https://agampandey.com/
 
+## Quick facts
+
+- Who: Agam Pandey, Applied AI Researcher and Member of Technical Staff at Mem0 (Y Combinator S24), the memory layer for AI agents.
+- Research: memory for AI agents, information retrieval and search, LLM evaluation, multimodal safety and adversarial robustness.
+- Education: civil engineering graduate of the Indian Institute of Technology (IIT) Roorkee, class of 2026.
+- Recognition: Best Paper Award at the ML Reproducibility Challenge (MLRC) 2025, Princeton; paper at the ICML 2026 SCALE Workshop, Seoul; reviewer for ICML, ICLR and AAAI workshops and programs.
+- Press: featured in Dainik Jagran, December 11, 2026.
+- Previously: Founding Engineer at Scriben (pre-seed, South Park Commons), San Francisco; AI engineering intern at Swiggy (CEO's Office).
+
 ## Current role
 
 - Applied AI Researcher and Member of Technical Staff at Mem0 (October 2026–present)
@@ -44,3 +53,5 @@ Canonical profile: https://agampandey.com/
 
 - Email: agam.pandeyy@gmail.com
 - CV: https://agampandey.com/assets/AgamPandey.pdf
+
+Last updated: 2026-12-12

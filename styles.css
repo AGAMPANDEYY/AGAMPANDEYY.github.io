@@ -528,7 +528,8 @@ h3{font-size:1.1rem;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
 }
 
 /* Scriben's transparent wordmark is black by default; keep it white on dark surfaces. */
-:root[data-theme="dark"] .experience-list .scriben-logo{
+:root[data-theme="dark"] .experience-list .scriben-logo,
+:root[data-theme="dark"] .experience-list .spc-logo{
   filter:brightness(0) invert(1);
 }
 
@@ -543,6 +544,14 @@ h3{font-size:1.1rem;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
   margin-bottom:4px;
 }
 
+.experience-list .exp-org{
+  order:3;
+  flex-basis:100%;
+  font-size:.92rem;
+  color:var(--muted);
+  line-height:1.3;
+  margin-top:2px;
+}
 .experience-list .item-title{
   margin:0;
   line-height:1.3;
