@@ -969,6 +969,11 @@ h3{font-size:1.1rem;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
 /* News scroll-card: drop its own frame; the panel provides it */
 #news .scroll-card{ border:0; border-radius:0; background:transparent; }
 #news .scroll-card .news-list{ padding-left:0; }
+/* News: no extra top band; the always-visible scrollbar and edge fades show it scrolls,
+   so the "Scroll" pill (which sat over the first line) is dropped here */
+#news .scroll-card .scroll-body{ padding-top:0; }
+#news .news-list li:first-child{ padding-top:0; }
+#news .scroll-hint{ display:none; }
 
 /* Subtle zebra striping (datasheet texture), full-bleed within panel padding */
 .experience-list > li:nth-child(odd),
@@ -1064,12 +1069,12 @@ h3{font-size:1.1rem;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
 :root{ --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23000'/%3E%3C/svg%3E"); }
 
 /* panels must be opaque so the dot layer is hidden except at the offset */
-#service, #projects, #publications, #experience, #news, #athletics{
+#service, #projects, #publications, #experience, #news, #press, #athletics{
   position:relative;
   background:var(--bg);
 }
 #service::after, #projects::after,
-#publications::after, #experience::after, #news::after, #athletics::after{
+#publications::after, #experience::after, #news::after, #press::after, #athletics::after{
   content:"";
   position:absolute;
   top:8px; left:8px; right:-8px; bottom:-8px;
@@ -1126,37 +1131,54 @@ h3{font-size:1.1rem;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
   opacity:.85;
 }
 
-/* In the Press — one card per feature: photo, outlet, headline, link */
+/* In the Press — outlet logo + date, full-width photo, then the story */
 .press-card{
-  display:grid;
-  grid-template-columns:168px 1fr;
-  gap:14px;
-  align-items:start;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
   color:inherit;
   text-decoration:none;
   border-bottom:0;
 }
-.press-thumb{
-  width:100%;
-  height:auto;
-  aspect-ratio:16/9;
-  object-fit:cover;
-  border-radius:4px;
-  border:1px solid var(--rule);
-  display:block;
+.press-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding-bottom:12px; border-bottom:1px solid var(--line);
 }
-.press-meta{
-  display:flex; gap:10px; flex-wrap:wrap;
+.press-logo{ height:24px; width:auto; display:block; }
+:root[data-theme="dark"] .press-logo{ background:var(--logo-bg); padding:4px 8px; border-radius:4px; box-sizing:content-box; }
+.press-head time{
   font-family:var(--mono); font-size:.75rem; letter-spacing:.08em;
   text-transform:uppercase; color:var(--muted);
 }
-.press-meta span{ color:var(--text); font-weight:700; }
-.press-title{ margin-top:4px; font-weight:600; line-height:1.35; color:var(--text); }
-.press-desc{ margin:4px 0 6px; font-size:.9rem; color:var(--muted); line-height:1.45; }
+.press-row{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:16px;
+  align-items:stretch;            /* photo spans exactly the text block: tops and bottoms line up */
+}
+.press-body{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+.press-thumb{
+  width:100%;
+  height:100%;
+  min-height:120px;
+  object-fit:cover;
+  object-position:40% 30%;
+  border:1px solid var(--rule);
+  display:block;
+}
+@media (max-width: 480px){
+  .press-row{ grid-template-columns:1fr; }
+  .press-thumb{ height:auto; aspect-ratio:16/9; }
+}
+.press-title{ font-weight:600; font-size:1rem; line-height:1.35; color:var(--text);  }
 .press-link{ font-family:var(--mono); font-size:.78rem; color:var(--accent); }
 .press-card:hover .press-title,
 .press-card:focus-visible .press-title{ color:var(--accent); }
 .press-card:hover .press-link{ text-decoration:underline; }
-@media (max-width: 480px){
-  .press-card{ grid-template-columns:1fr; }
+.press-headline{
+  margin:0; padding:2px 0 2px 12px;
+  border-left:2px solid var(--rule);
 }
+.press-headline p{ margin:0; font-size:.88rem; line-height:1.5; color:var(--ink-soft); }
+.press-headline p[lang="hi"]{ font-family:"Kohinoor Devanagari","Noto Sans Devanagari","Mukta",system-ui,sans-serif; }
+.press-headline .press-headline-en{ margin-top:3px; color:var(--muted); font-style:italic; }
