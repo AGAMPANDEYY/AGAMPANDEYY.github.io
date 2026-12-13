@@ -10,7 +10,7 @@ Canonical profile: https://agampandey.com/
 - Research: memory for AI agents, information retrieval and search, LLM evaluation, multimodal safety and adversarial robustness.
 - Education: civil engineering graduate of the Indian Institute of Technology (IIT) Roorkee, class of 2026.
 - Recognition: Best Paper Award at the ML Reproducibility Challenge (MLRC) 2025, Princeton; paper at the ICML 2026 SCALE Workshop, Seoul; reviewer for ICML, ICLR and AAAI workshops and programs.
-- Press: featured in Dainik Jagran, December 11, 2026, "सुलतानपुर के कादीपुर के लाल ने AI की दुनिया में लहराया परचम, सैन फ्रांसिस्को तक गूंजी प्रतिभा": https://www.jagran.com/uttar-pradesh/sultanpur-agam-pandey-kadipurs-ai-prodigy-at-san-francisco-startup-40465078.html
+- Press: featured in Jagran Josh, December 12, 2026, "सुल्तानपुर से सैन फ्रांसिस्को तक का सफर, यूपी के अगम पांडेय ने AI की दुनिया में बनाई खास पहचान": https://www.jagranjosh.com/articles/how-agam-pandey-from-sultanpur-made-his-mark-in-ai-in-san-francisco-1800020562-2 ; and in Dainik Jagran, December 11, 2026, "सुलतानपुर के कादीपुर के लाल ने AI की दुनिया में लहराया परचम, सैन फ्रांसिस्को तक गूंजी प्रतिभा": https://www.jagran.com/uttar-pradesh/sultanpur-agam-pandey-kadipurs-ai-prodigy-at-san-francisco-startup-40465078.html
 - Previously: Founding Engineer at Scriben (pre-seed, South Park Commons), San Francisco; AI engineering intern at Swiggy (CEO's Office).
 
 ## Current role
@@ -47,6 +47,7 @@ Canonical profile: https://agampandey.com/
 
 ## In the press
 
+- Jagran Josh (Hindi), December 12, 2026: success story on Agam's journey from Sultanpur, Uttar Pradesh, to AI research in San Francisco: https://www.jagranjosh.com/articles/how-agam-pandey-from-sultanpur-made-his-mark-in-ai-in-san-francisco-1800020562-2
 - Dainik Jagran (Hindi), December 11, 2026: profile of Agam's path from Sultanpur and IIT Roorkee to AI memory research at Mem0 in San Francisco: https://www.jagran.com/uttar-pradesh/sultanpur-agam-pandey-kadipurs-ai-prodigy-at-san-francisco-startup-40465078.html
 
 ## Contact and CV

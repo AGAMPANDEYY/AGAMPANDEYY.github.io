@@ -1191,3 +1191,43 @@ h3{font-size:1.1rem;font-weight:600;margin-bottom:12px;letter-spacing:.2px}
 .press-headline p{ margin:0; font-size:.88rem; line-height:1.5; color:var(--ink-soft); }
 .press-headline p[lang="hi"]{ font-family:"Kohinoor Devanagari","Noto Sans Devanagari","Mukta",system-ui,sans-serif; }
 .press-headline .press-headline-en{ margin-top:3px; color:var(--muted); font-style:italic; }
+
+/* Press slider: one story at a time, swipe or arrows; square corners like the rest */
+.press-slider{ display:flex; flex-direction:column; gap:12px; }
+.press-track{
+  display:flex; overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  scrollbar-width:none; overscroll-behavior-x:contain;
+  align-items:stretch;            /* every slide as tall as the tallest: no gap, no jump */
+}
+.press-track::-webkit-scrollbar{ display:none; }
+.press-track:focus-visible{ outline:2px solid var(--accent); outline-offset:4px; }
+.press-slide{ flex:0 0 100%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always; }
+.press-slide .press-row{ flex:1; }
+.press-slide .press-thumb{ height:0; min-height:max(120px, 100%); }  /* photo follows the slide's height, never sets it */
+@media (max-width: 480px){
+  .press-slide .press-row{ align-content:start; }
+  .press-slide .press-thumb{ height:auto; min-height:0; }
+}
+.press-logo-josh{ height:30px; margin:-3px 0; }
+.press-thumb-josh{ object-position:50% 45%; }
+.press-nav{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding-top:10px; border-top:1px solid var(--line);
+}
+.press-prev, .press-next{
+  font-family:var(--mono); font-size:.85rem; line-height:1;
+  width:30px; height:26px; padding:0; cursor:pointer;
+  background:transparent; color:var(--text);
+  border:1px solid var(--rule); border-radius:0;
+}
+.press-prev:hover, .press-next:hover{ color:var(--accent); border-color:var(--accent); }
+.press-prev:disabled, .press-next:disabled{ opacity:.35; cursor:default; color:var(--text); border-color:var(--rule); }
+.press-dots{ display:flex; gap:8px; }
+.press-dot{
+  width:22px; height:3px; padding:0; border:0; border-radius:0; cursor:pointer;
+  background:var(--rule);
+  transition:background .2s ease;
+}
+.press-dot[aria-selected="true"]{ background:var(--accent); }
+@media (prefers-reduced-motion: reduce){ .press-track{ scroll-behavior:auto; } }

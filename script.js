@@ -199,6 +199,57 @@ document.addEventListener('DOMContentLoaded', () => {
     update(); // initial
   });
 
+  // Press slider: arrows, dots, swipe; auto-advances every 7 s unless the reader is on it
+  document.querySelectorAll('.press-slider').forEach(slider => {
+    const track = slider.querySelector('.press-track');
+    const slides = [...track.querySelectorAll('.press-slide')];
+    const dots = [...slider.querySelectorAll('.press-dot')];
+    const prev = slider.querySelector('.press-prev');
+    const next = slider.querySelector('.press-next');
+    if (slides.length < 2) { slider.querySelector('.press-nav')?.remove(); return; }
+
+    let index = 0;
+    let target = null; // slide a click is scrolling to; ignore in-between positions until it lands
+    const paint = i => {
+      index = i;
+      dots.forEach((d, j) => d.setAttribute('aria-selected', String(j === i)));
+      slides.forEach((s, j) => {
+        s.setAttribute('aria-hidden', String(j !== i));
+        if (j === i) s.removeAttribute('tabindex'); else s.setAttribute('tabindex', '-1');
+      });
+    };
+    const go = i => {
+      const k = (i + slides.length) % slides.length;
+      const left = slides[k].offsetLeft - track.offsetLeft;
+      paint(k);
+      target = Math.abs(track.scrollLeft - left) > 1 ? k : null;
+      track.scrollTo({ left, behavior: 'smooth' });
+    };
+    const mark = () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      const k = Math.max(0, Math.min(slides.length - 1, i));
+      if (target !== null) { if (k === target) target = null; return; }
+      if (k !== index) paint(k);
+    };
+
+    prev.addEventListener('click', () => go(index - 1));
+    next.addEventListener('click', () => go(index + 1));
+    dots.forEach((d, j) => d.addEventListener('click', () => go(j)));
+    track.addEventListener('scroll', mark, { passive: true });
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+    });
+    window.addEventListener('resize', () => go(index));
+    paint(0);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let paused = false;
+    ['mouseenter', 'focusin', 'touchstart'].forEach(ev => slider.addEventListener(ev, () => { paused = true; }, { passive: true }));
+    ['mouseleave', 'focusout'].forEach(ev => slider.addEventListener(ev, () => { paused = false; }));
+    setInterval(() => { if (!paused && !document.hidden) go(index + 1); }, 7000);
+  });
+
   // Fade in lazy-loaded images when they finish loading
   document.querySelectorAll('img.lazy-img').forEach(img => {
     if (img.complete) {
